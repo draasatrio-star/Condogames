@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Condo Server — Server Condo Resmi</title><meta name="description" content="Server Condo latensi rendah dengan komunitas aktif."><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#06070d;--panel:#0e1018;--panel2:#141724;--line:rgba(255,255,255,.07);--txt:#eef0f7;--mut:#8b90a6;--acc:#7c5cff;--acc-d:#5b3fe0;--acc-s:rgba(124,92,255,.14);--acc-b:rgba(124,92,255,.32);--acc2:#22d3ee;--ok:#2ee6a8;--warn:#ffd166}
+body.theme-red{--acc:#ff4d5e;--acc-d:#d81f34;--acc-s:rgba(255,77,94,.14);--acc-b:rgba(255,77,94,.34);--acc2:#ffb347}
+body.theme-lime{--acc:#7ee787;--acc-d:#3fbf52;--acc-s:rgba(126,231,135,.14);--acc-b:rgba(126,231,135,.34);--acc2:#5ce1e6}
+body.theme-amber{--acc:#ffb020;--acc-d:#d98b00;--acc-s:rgba(255,176,32,.14);--acc-b:rgba(255,176,32,.34);--acc2:#ff7a59}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:480px;pointer-events:none;z-index:0;background:radial-gradient(620px 300px at 18% -10%,var(--acc-s),transparent 70%),radial-gradient(480px 260px at 92% 0,rgba(34,211,238,.13),transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(6,7,13,.82);backdrop-filter:blur(10px);z-index:8}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.4px;font-size:15px;cursor:pointer}
+.logo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc-d));display:grid;place-items:center}
+.logo svg{width:14px;height:14px}
+.nav-links{display:flex;gap:2px;margin-left:12px}
+.nav-links a{padding:7px 10px;border-radius:8px;color:var(--mut);font-size:13px;font-weight:500;cursor:pointer}
+.nav-links a:hover{color:var(--txt);background:rgba(255,255,255,.05)}
+.nav-links a.on{color:var(--txt);background:var(--acc-s)}
+.nav-cta{margin-left:auto;display:flex;gap:7px;align-items:center}
+.swatches{display:flex;gap:4px}
+.sw{width:14px;height:14px;border-radius:99px;cursor:pointer;border:1px solid rgba(255,255,255,.25)}
+.sw[data-t=violet]{background:#7c5cff}.sw[data-t=red]{background:#ff4d5e}.sw[data-t=lime]{background:#7ee787}.sw[data-t=amber]{background:#ffb020}
+.live-dot{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ok);font-weight:600;border:1px solid rgba(46,230,168,.3);background:rgba(46,230,168,.08);padding:5px 9px;border-radius:99px}
+.pulse{width:6px;height:6px;border-radius:99px;background:var(--ok);animation:p 1.8s infinite}
+@keyframes p{70%{box-shadow:0 0 0 6px rgba(46,230,168,0)}to{box-shadow:0 0 0 0 rgba(46,230,168,0)}}
+.btn{font:600 13px/1 Inter,inherit;border-radius:10px;border:1px solid transparent;padding:10px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s;text-decoration:none;color:var(--txt)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-p{background:var(--acc);color:#fff;box-shadow:0 6px 18px -8px var(--acc-b)}
+.btn-p:not(:disabled):hover{background:var(--acc-d);transform:translateY(-1px)}
+.btn-g{background:rgba(255,255,255,.06);border-color:var(--line)}
+.btn-g:hover{background:rgba(255,255,255,.11)}
+.btn-d{background:rgba(255,77,94,.14);color:#ff8a95;border-color:rgba(255,77,94,.35)}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:9px}.btn-xs{padding:4px 9px;font-size:11px;border-radius:7px}
+.hero{padding:52px 0 40px;display:grid;grid-template-columns:1fr 230px;gap:32px;align-items:center}
+.chip{display:inline-flex;gap:7px;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--acc);background:var(--acc-s);border:1px solid var(--acc-b);padding:5px 10px;border-radius:99px;margin-bottom:14px}
+h1{font-size:56px;line-height:1.02;letter-spacing:-2.6px;font-weight:800;margin-bottom:14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:14.5px;max-width:430px;margin-bottom:20px}
+.hero-btns{display:flex;gap:9px;margin-bottom:26px;flex-wrap:wrap}
+.stats{display:flex;gap:32px;padding-top:20px;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.6px}
+.stat span{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.7px;font-weight:600}
+.card-prev{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:11px;transform:rotate(-2deg)}
+.pv{height:130px;border-radius:10px;background:linear-gradient(160deg,#221a4d,#0c0d18 60%);position:relative;overflow:hidden;margin-bottom:9px}
+.pv::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:99px;background:var(--acc);box-shadow:0 0 0 7px var(--acc-s)}
+.pv svg{position:absolute;left:50%;top:50%;transform:translate(-45%,-50%);z-index:2;width:16px;height:16px}
+.pv-meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);font-weight:600}
+.sec{padding:34px 0 10px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.sec-head h2{font-size:16px;font-weight:700;letter-spacing:-.3px}
+.count{font-size:11px;font-weight:700;color:var(--mut);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:99px}
+.tools{margin-left:auto;display:flex;gap:6px}
+.search{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+.search input{background:none;border:0;outline:0;color:var(--txt);font:12px Inter,inherit;width:120px}
+.search svg{width:12px;height:12px;stroke:var(--mut);fill:none;stroke-width:2}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.srv{display:grid;grid-template-columns:104px 1fr auto;gap:13px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px;transition:.18s;cursor:pointer}
+.srv:hover{border-color:var(--acc-b);background:var(--panel2)}
+.banner{height:64px;border-radius:9px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);background-size:cover;background-position:center}
+.banner .tag{position:absolute;top:5px;left:5px;font-size:9px;font-weight:800;padding:2.5px 6px;border-radius:5px;background:rgba(6,7,13,.72);color:var(--ok)}
+.banner .tag.best{color:var(--warn)}
+.srv h3{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.loc{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:5px;margin-bottom:8px}
+.flag{width:12px;height:9px;border-radius:2px;display:inline-block}
+.stack{display:flex;align-items:center}
+.av{width:19px;height:19px;border-radius:99px;border:1.5px solid var(--panel);margin-left:-6px;display:grid;place-items:center;font-size:8.5px;font-weight:800;color:#fff}
+.av:first-child{margin-left:0}
+.stack span{font-size:10.5px;color:var(--mut);margin-left:7px;font-weight:600}
+.right{text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.ping{font-size:10.5px;font-weight:700;color:var(--ok)}.ping.mid{color:var(--warn)}
+.bar{width:100%;height:3px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--acc))}
+.full{opacity:.55}.full .btn-p{background:#2a2d3f;box-shadow:none}
+.dwrap{padding:22px 0 8px}
+.back{display:inline-flex;gap:6px;font-size:12px;color:var(--mut);cursor:pointer;margin-bottom:14px;font-weight:600}
+.dhero{height:200px;border-radius:14px;position:relative;overflow:hidden;border:1px solid var(--line);margin-bottom:16px;background-size:cover;background-position:center}
+.dhero .ov-l{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,7,13,.92),transparent 65%)}
+.dhero .in{position:absolute;left:16px;right:16px;bottom:14px;display:flex;align-items:flex-end;gap:12px}
+.dhero h2{font-size:27px;font-weight:800;letter-spacing:-1px}
+.dhero .sub{font-size:11.5px;color:#c3c7d8;display:flex;gap:8px;align-items:center;margin-top:5px}
+.rank{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:5px;text-transform:uppercase}
+.r1{background:rgba(139,144,166,.2);color:#b6bacb}.r2{background:rgba(46,230,168,.16);color:var(--ok)}
+.r3{background:rgba(34,211,238,.16);color:var(--acc2)}.r4{background:rgba(255,209,102,.18);color:var(--warn)}
+.vote{margin-left:auto;display:flex;gap:6px}
+.vb{display:flex;align-items:center;gap:5px;background:rgba(6,7,13,.7);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:7px 10px;font:700 12px Inter,inherit;cursor:pointer}
+.vb.on{background:var(--acc);border-color:var(--acc);color:#fff}.vb svg{width:12px;height:12px;fill:currentColor}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h4{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);font-weight:700;margin-bottom:9px}
+.big{font-size:22px;font-weight:800}.big small{font-size:11px;color:var(--mut);font-weight:600}
+.spark{width:100%;height:44px;display:block;margin-top:6px}
+.occ{display:flex;gap:10px;margin-top:2px}.occ .bar{height:6px;flex:1}
+.dact{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.dact .btn{flex:1;justify-content:center}
+.rv{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.rv .av{width:26px;height:26px;font-size:10px;margin:0;border:0;flex:none}
+.rv b{font-size:12px}.rv time{font-size:10px;color:var(--mut);font-weight:600}
+.rv p{font-size:12px;color:#c8ccdc;margin-top:4px}
+.stars{color:var(--warn);font-size:10px;letter-spacing:1px}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0 4px}
+.form input,.form textarea,.form select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--txt);font:12px Inter,inherit;outline:0;margin-bottom:8px}
+.form textarea{resize:none;height:56px}.form .row{display:flex;gap:8px;align-items:center}
+.form .row select{width:auto;margin:0}.form .row .btn{margin-left:auto}
+.bwrap{padding:22px 0 10px}
+.row{display:grid;grid-template-columns:26px 44px 1fr auto;gap:11px;align-items:center;padding:10px;border-radius:11px;border:1px solid transparent;cursor:pointer}
+.row:hover{background:var(--panel);border-color:var(--line)}
+.row .pos{font-size:13px;font-weight:800;color:var(--mut);text-align:center}.row .pos.top{color:var(--warn)}
+.row .sq{height:38px;border-radius:8px;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.08)}
+.row h4{font-size:13px}.row .m{font-size:10.5px;color:var(--mut);font-weight:600}.row .v{font-size:13px;font-weight:800;color:var(--ok)}
+.awrap{padding:20px 0 10px}
+.atabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.atabs a{padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.atabs a.on{color:var(--acc);border-color:var(--acc)}
+.agroup{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.agroup h3{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);font-weight:700;margin-bottom:11px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+label.f{display:block;font-size:10.5px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.agroup input,.agroup textarea,.agroup select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--txt);font:12px Inter,inherit;outline:0}
+.agroup textarea{resize:vertical;min-height:56px}
+.fld{margin-bottom:9px}.aact{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:10.5px;color:var(--mut);margin-top:4px}
+.srow{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel2)}
+.srow .sq{height:38px;border-radius:7px;background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.1)}
+.srow b{font-size:12.5px;display:block}.srow .m{font-size:10.5px;color:var(--mut);font-weight:600}.srow .acts{display:flex;gap:5px}
+.toggle{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:12px;font-weight:600}
+.tg{width:34px;height:19px;border-radius:99px;background:rgba(255,255,255,.14);position:relative;transition:.18s;flex:none}
+.tg::after{content:"";position:absolute;top:2.5px;left:2.5px;width:14px;height:14px;border-radius:99px;background:#fff;transition:.18s}
+.toggle.on .tg{background:var(--acc)}.toggle.on .tg::after{transform:translateX(15px)}
+.login{max-width:320px;margin:40px auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+.login h3{font-size:15px;margin-bottom:4px}.login p{font-size:11.5px;color:var(--mut);margin-bottom:14px}
+.login input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:9px;padding:9px 11px;color:var(--txt);font:13px Inter,inherit;outline:0;text-align:center;letter-spacing:2px;margin-bottom:9px}
+.login .btn{width:100%;justify-content:center}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:11px}
+.pill{font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--acc-s);color:var(--acc)}
+.disc{padding:30px 0}
+.disc-card{display:flex;align-items:center;gap:14px;background:var(--panel2);border:1px solid rgba(88,101,242,.35);border-radius:14px;padding:16px 18px;flex-wrap:wrap}
+.disc-ico{width:38px;height:38px;border-radius:11px;background:#5865f2;display:grid;place-items:center;flex:none}
+.disc-ico svg{width:20px;height:20px;fill:#fff}
+.disc-card h3{font-size:13.5px}.disc-card p{font-size:11.5px;color:var(--mut);max-width:400px}
+footer{border-top:1px solid var(--line);padding:18px 0;display:flex;gap:10px;font-size:11px;color:var(--mut);flex-wrap:wrap}
+footer a{color:var(--mut);cursor:pointer}footer .sep{margin-left:auto}
+.ov{position:fixed;inset:0;background:rgba(4,5,10,.82);display:grid;place-items:center;z-index:20;padding:24px;opacity:0;pointer-events:none;transition:.2s}
+.ov.on{opacity:1;pointer-events:auto}
+.modal{width:100%;max-width:330px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.modal .ico{width:44px;height:44px;border-radius:99px;margin:0 auto 12px;display:grid;place-items:center;background:var(--acc-s);border:1px solid var(--acc-b)}
+.modal .ico svg{width:20px;height:20px;stroke:var(--acc);fill:none;stroke-width:2;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.modal h4{font-size:14.5px;margin-bottom:4px}.modal p{font-size:11.5px;color:var(--mut);margin-bottom:14px}
+.pbar{height:4px;border-radius:9px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:8px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .18s}
+.pct{font-size:10.5px;color:var(--mut);font-weight:700}.modal .btn{width:100%;justify-content:center;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,14px);background:var(--panel2);border:1px solid var(--acc-b);border-radius:10px;padding:9px 15px;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:32px 0 26px}.card-prev{display:none}h1{font-size:38px;letter-spacing:-1.6px}.nav-links{display:none}.list{grid-template-columns:1fr}.f2,.f3,.dgrid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="wrap">
+<div class="nav"><div class="brand" onclick="go('home')"><span class="logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span><span id="brandTxt"></span></div>
+<div class="nav-links" id="navlinks"><a data-v="home" onclick="go('home')">Home</a><a data-v="board" onclick="go('board')">Leaderboard</a><a data-v="admin" onclick="go('admin')">Admin</a></div>
+<div class="nav-cta"><div class="swatches"><span class="sw" data-t="violet" onclick="setTheme('violet')"></span><span class="sw" data-t="red" onclick="setTheme('red')"></span><span class="sw" data-t="lime" onclick="setTheme('lime')"></span><span class="sw" data-t="amber" onclick="setTheme('amber')"></span></div>
+<span class="live-dot" id="liveBadge"><span class="pulse"></span>Live</span>
+<button class="btn btn-p btn-sm" onclick="openJoin(servers[0]?.name||'Server')">Play now</button></div></div>
+<div id="view"></div><div class="disc" id="discWrap"></div><footer id="foot"></footer></div>
+<div class="ov" id="ov"><div class="modal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9"/></svg></div><h4 id="mTitle">Menghubungkan…</h4><p id="mSub">Menyiapkan koneksi aman</p><div class="pbar"><i id="pb"></i></div><div class="pct" id="pct">0%</div><button class="btn btn-p" onclick="closeJoin()">Batal</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const AVC=['#7c5cff','#22d3ee','#2ee6a8','#ff8fa3','#ffd166','#8b6dff','#4ade80'],PLACE_ID='MASUKKAN_PLACE_ID';
+const DEF_CFG={brand:'Condo',brandAcc:'Server',chip:'Official Condo servers',h1a:'Lower ping,',h1b:'more friends.',hero:'Komunitas aktif dan pengalaman mulus di server dedicated berlatensi rendah. Ribuan pemain online sekarang.',btn1:'Join a server',btn2:'Server guide',s1:'11.0K',s1l:'Active players',s2l:'Servers',s3:'22ms',s3l:'Avg. ping',theme:'violet',live:true,discTitle:'Join our Discord',discDesc:'Update, support, dan akses eksklusif ke komunitas Condo.',discUrl:'https://discord.gg/askvenice',footer:'© 2026 CondoServer',note:'Bukan afiliasi resmi Roblox Corp.',pass:'admin123',cardTitle:'Condo Games'};
+const DEF_SRV=[{id:'a1',name:'Condo Apartment',region:'Korea',flag:'#cd2e3a',online:14,max:20,ping:18,best:true,instance:'',banner:'linear-gradient(140deg,#3b2a6b,#101425 55%,#0a0b12)',votes:312,reviews:[{n:'Nara',s:5,t:'2 jam lalu',c:'Ping rendah banget, host-nya ramah.'}]},{id:'a2',name:'Condo Main',region:'Singapore',flag:'#ed2939',online:9,max:20,ping:26,best:false,instance:'',banner:'linear-gradient(140deg,#124a4a,#0c1018 60%,#0a0b12)',votes:184,reviews:[]},{id:'a3',name:'Condo Lounge',region:'Japan',flag:'#bc002d',online:20,max:20,ping:34,best:false,instance:'',banner:'linear-gradient(140deg,#4a1c34,#0c1018 60%,#0a0b12)',votes:97,reviews:[]}];
+const K='cs_',store={get(k,d){try{const v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}};
+let cfg=Object.assign({},DEF_CFG,store.get('cfg',{})),servers=store.get('srv',DEF_SRV),votes=store.get('votes',{}),myVotes=store.get('myVotes',{}),reviews=store.get('reviews',{}),auth=store.get('auth',false),view='home',cur=null,admTab='settings',editId=null,sparkTimer=null,t,tt;
+const view_el=document.getElementById('view'),brandTxt=document.getElementById('brandTxt'),liveBadge=document.getElementById('liveBadge'),discWrap=document.getElementById('discWrap'),foot=document.getElementById('foot'),ov=document.getElementById('ov'),mTitle=document.getElementById('mTitle'),mSub=document.getElementById('mSub'),pb=document.getElementById('pb'),pct=document.getElementById('pct'),toast_el=document.getElementById('toast');
+const av=n=>Array.from({length:n},(_,i)=>`<span class="av" style="background:${AVC[i%AVC.length]}">${'ABCDEFGHJK'[i%9]}</span>`).join('');
+const total=s=>s.votes+(votes[s.id]||0),rank=v=>v>=300?['r4','Legend']:v>=150?['r3','Trusted']:v>=50?['r2','Regular']:['r1','New'],stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const bg=b=>/^https?:/.test(b)?`background-image:url('${b}')`:b,esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const saveCfg=()=>store.set('cfg',cfg),saveSrv=()=>store.set('srv',servers);
+function setTheme(x){cfg.theme=x;saveCfg();applyChrome();render()}
+function applyChrome(){document.body.className=cfg.theme==='violet'?'':'theme-'+cfg.theme;brandTxt.innerHTML=esc(cfg.brand)+'<span style="color:var(--acc)">'+esc(cfg.brandAcc)+'</span>';liveBadge.style.display=cfg.live?'':'none';
+discWrap.innerHTML=`<div class="disc-card"><span class="disc-ico"><svg viewBox="0 0 24 24"><path d="M20 4.5A17 17 0 0016 3l-.4 1a13 13 0 00-7.2 0L8 3a17 17 0 00-4 1.5C1.6 8.4 1 12.2 1.3 16a16 16 0 004.9 2.4l.9-1.4a11 11 0 01-1.7-.8l.4-.3a11.6 11.6 0 0010.4 0l.4.3a11 11 0 01-1.7.8l.9 1.4A16 16 0 0022.7 16C23 12.2 22.4 8.4 20 4.5zM8.5 13.6c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8zm7 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8z"/></svg></span><div><h3>${esc(cfg.discTitle)}</h3><p>${esc(cfg.discDesc)}</p></div><a class="btn btn-g btn-sm" style="margin-left:auto" href="${esc(cfg.discUrl)}" target="_blank" rel="noopener">Join</a></div>`;
+foot.innerHTML=`<span>${esc(cfg.footer)}</span><a onclick="go('home')">Rules</a><a onclick="go('admin')">Admin</a><span class="sep">${esc(cfg.note)}</span>`}
+function go(v,id){view=v;cur=id||null;clearInterval(sparkTimer);document.querySelectorAll('#navlinks a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));render();window.scrollTo({top:0,behavior:'smooth'})}
+function render(){view_el.innerHTML=view==='home'?homeView():view==='detail'?detailView(servers.find(s=>s.id===cur)):view==='board'?boardView():adminView();if(view==='home')paint();if(view==='detail')startSpark()}
+function homeView(){return `<div class="hero"><div><span class="chip">${esc(cfg.chip)}</span><h1>${esc(cfg.h1a)}<br><em>${esc(cfg.h1b)}</em></h1><p>${esc(cfg.hero)}</p><div class="hero-btns"><button class="btn btn-p" onclick="openJoin(servers[0]?.name||'Server')">${esc(cfg.btn1)}</button><button class="btn btn-g" onclick="document.getElementById('srv').scrollIntoView({behavior:'smooth'})">${esc(cfg.btn2)}</button></div><div class="stats"><div class="stat"><b>${esc(cfg.s1)}</b><span>${esc(cfg.s1l)}</span></div><div class="stat"><b>${servers.length}</b><span>${esc(cfg.s2l)}</span></div><div class="stat"><b>${esc(cfg.s3)}</b><span>${esc(cfg.s3l)}</span></div></div></div><div class="card-prev"><div class="pv"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><div class="pv-meta"><span class="pulse" style="background:var(--ok)"></span>${esc(cfg.cardTitle)} · ${servers.reduce((a,s)=>a+s.online,0)} online</div></div></div><div class="sec" id="srv"><div class="sec-head"><h2>Private servers</h2><span class="count" id="cnt"></span><div class="tools"><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Cari server" oninput="paint()"></label></div></div><div class="list" id="list"></div></div>`}
+function paint(){const q=(document.getElementById('q')?.value||'').toLowerCase(),data=servers.filter(s=>s.name.toLowerCase().includes(q));cnt.textContent=servers.length+' servers · '+servers.reduce((a,s)=>a+s.online,0)+' online';list.innerHTML=data.map(s=>{const full=s.online>=s.max;return `<div class="srv ${full?'full':''}" onclick="go('detail','${s.id}')"><div class="banner" style="${bg(s.banner)}"><span class="tag ${s.best?'best':''}">${s.best?'BEST':'AVAILABLE'}</span></div><div><h3>${esc(s.name)}</h3><div class="loc"><span class="flag" style="background:${esc(s.flag)}"></span>${esc(s.region)}</div><div class="stack">${av(Math.min(s.online,4))}<span>${s.online} / ${s.max} online</span></div><div class="bar" style="margin-top:6px"><i style="width:${s.online/s.max*100}%"></i></div></div><div class="right"><span class="ping ${s.ping>28?'mid':''}">${s.ping}ms</span><button class="btn btn-p btn-sm" ${full?'disabled':''} onclick="event.stopPropagation();openJoin('${esc(s.name)}')">${full?'Penuh':'Join'}</button></div></div>`}).join('')||'<div style="color:var(--mut);font-size:12px;padding:14px 0">Tidak ada server cocok.</div>'}
+function detailView(s){if(!s)return '<div class="awrap"><p style="color:var(--mut)">Server tidak ditemukan.</p></div>';const v=total(s),[rc,rl]=rank(v),rv=reviews[s.id]||[];return `<div class="dwrap"><div class="back" onclick="go('home')">← Kembali ke daftar server</div><div class="dhero" style="${bg(s.banner)}"><div class="ov-l"></div><div class="in"><div><h2>${esc(s.name)}</h2><div class="sub"><span class="flag" style="background:${esc(s.flag)}"></span>${esc(s.region)} · ${s.ping}ms · <span class="rank ${rc}">${rl}</span></div></div><div class="vote"><button class="vb ${myVotes[s.id]==='up'?'on':''}" onclick="vote('${s.id}','up')"><svg viewBox="0 0 24 24"><path d="M12 4l8 9h-5v7H9v-7H4z"/></svg><span>${v}</span></button><button class="vb ${myVotes[s.id]==='down'?'on':''}" onclick="vote('${s.id}','down')"><svg viewBox="0 0 24 24"><path d="M12 20l-8-9h5V4h6v7h5z"/></svg></button></div></div></div><div class="dgrid"><div class="box"><h4>Ping real-time</h4><div class="big" id="pg">${s.ping}<small> ms</small></div><svg class="spark" id="spark" viewBox="0 0 200 44" preserveAspectRatio="none"><polyline fill="none" stroke="var(--acc)" stroke-width="2" points=""/></svg></div><div class="box"><h4>Kapasitas</h4><div class="big">${s.online}<small> / ${s.max}</small></div><div class="occ"><div class="bar"><i style="width:${s.online/s.max*100}%"></i></div></div><div style="font-size:10.5px;color:var(--mut);margin-top:7px;font-weight:600">${Math.max(0,s.max-s.online)} slot tersedia</div></div></div><div class="dact"><button class="btn btn-p" onclick="openJoin('${esc(s.name)}')">Join server</button><button class="btn btn-g" onclick="copyIp('${esc(s.name)}')">Copy IP</button><button class="btn btn-g" onclick="toast('Ditambahkan ke favorit')">Favorit</button></div><div class="sec-head" style="margin-bottom:6px"><h2>Ulasan</h2><span class="count">${rv.length}</span></div><div>${rv.length?rv.map(r=>`<div class="rv"><span class="av" style="background:${AVC[r.n.length%AVC.length]}">${esc((r.n[0]||'A')).toUpperCase()}</span><div><b>${esc(r.n)}</b> <span class="stars">${stars(r.s)}</span> <time>· ${esc(r.t)}</time><p>${esc(r.c)}</p></div></div>`).join(''):'<div style="color:var(--mut);font-size:12px;padding:10px 0">Belum ada ulasan. Jadilah yang pertama.</div>'}</div><div class="form"><input id="rn" placeholder="Nama kamu" maxlength="18"><textarea id="rc" placeholder="Tulis pengalamanmu di server ini…" maxlength="180"></textarea><div class="row"><select id="rs"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select><button class="btn btn-p btn-sm" onclick="addReview('${s.id}')">Kirim ulasan</button></div></div></div>`}
+function boardView(){const d=[...servers].sort((a,b)=>total(b)-total(a));return `<div class="bwrap"><span class="chip">Vote komunitas</span><h2 style="font-size:20px;letter-spacing:-.7px;margin-bottom:4px">Leaderboard server</h2><p style="color:var(--mut);font-size:12px;margin-bottom:14px">Peringkat berdasarkan vote pemain.</p>${d.map((s,i)=>{const[rc,rl]=rank(total(s));return `<div class="row" onclick="go('detail','${s.id}')"><span class="pos ${i===0?'top':''}">${i+1}</span><div class="sq" style="${bg(s.banner)}"></div><div><h4>${esc(s.name)}</h4><div class="m">${esc(s.region)} · ${s.ping}ms · <span class="rank ${rc}">${rl}</span></div></div><span class="v">${total(s)}</span></div>`}).join('')||'<p style="color:var(--mut);font-size:12px">Belum ada server.</p>'}</div>`}
+function adminView(){if(!auth)return `<div class="login"><h3>Panel admin</h3><p>Masukkan kata sandi untuk mengelola web</p><input id="pw" type="password" placeholder="••••••" onkeydown="if(event.key==='Enter')login()"><button class="btn btn-p" onclick="login()">Masuk</button><div class="hint">Default: admin123</div></div>`;const tabs=[['settings','Pengaturan'],['servers','Server'],['reviews','Ulasan'],['data','Data']];return `<div class="awrap"><div class="sec-head"><span class="pill">ADMIN</span><h2>Kelola web</h2><div class="tools"><button class="btn btn-g btn-xs" onclick="go('home')">Lihat web</button><button class="btn btn-d btn-xs" onclick="logout()">Keluar</button></div></div><div class="atabs">${tabs.map(([k,l])=>`<a class="${admTab===k?'on':''}" onclick="admTab='${k}';render()">${l}</a>`).join('')}</div>${admTab==='settings'?settingsTab():admTab==='servers'?serversTab():admTab==='reviews'?reviewsTab():dataTab()}</div>`}
+function login(){if(document.getElementById('pw').value!==cfg.pass){toast('Kata sandi salah');return}auth=true;store.set('auth',true);render()}
+function logout(){auth=false;store.set('auth',false);render()}
+const field=(l,k,p,a)=>`<div class="fld"><label class="f">${l}</label>${a?`<textarea oninput="cfg.${k}=this.value;saveCfg()">${esc(cfg[k])}</textarea>`:`<input value="${esc(cfg[k])}" placeholder="${p||''}" oninput="cfg.${k}=this.value;saveCfg()">`}</div>`;
+function settingsTab(){return `<div class="agroup"><h3>Identitas & hero</h3><div class="f2"><div class="fld"><label class="f">Nama brand</label><input value="${esc(cfg.brand)}" oninput="cfg.brand=this.value;saveCfg();applyChrome()"></div><div class="fld"><label class="f">Aksen brand</label><input value="${esc(cfg.brandAcc)}" oninput="cfg.brandAcc=this.value;saveCfg();applyChrome()"></div></div>${field('Label chip','chip')}<div class="f2">${field('Judul baris 1','h1a')}${field('Judul baris 2 (aksen)','h1b')}</div>${field('Deskripsi hero','hero',null,true)}<div class="f2">${field('Tombol 1','btn1')}${field('Tombol 2','btn2')}</div></div><div class="agroup"><h3>Statistik</h3><div class="f3">${field('Angka 1','s1')}${field('Angka 2 label','s2l')}${field('Angka 3','s3')}</div><div class="f2">${field('Label 1','s1l')}${field('Label 3','s3l')}</div></div><div class="agroup"><h3>Tampilan</h3><div class="fld"><label class="f">Tema</label><select onchange="setTheme(this.value)">${['violet','red','lime','amber'].map(x=>`<option value="${x}" ${cfg.theme===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="toggle ${cfg.live?'on':''}" onclick="cfg.live=!cfg.live;saveCfg();applyChrome();render()"><span class="tg"></span>Badge "Live"</div></div><div class="agroup"><h3>Discord & footer</h3>${field('Judul Discord','discTitle')}${field('Deskripsi Discord','discDesc')}${field('URL Discord','discUrl')}<div class="f2">${field('Footer','footer')}${field('Catatan footer','note')}</div></div><div class="agroup"><h3>Keamanan</h3><div class="fld"><label class="f">Kata sandi admin</label><input value="${esc(cfg.pass)}" oninput="cfg.pass=this.value;saveCfg()"></div></div>`}
+function serversTab(){const ed=servers.find(s=>s.id===editId);return `${ed?`<div class="agroup"><h3>Edit server</h3><div class="f2"><div class="fld"><label class="f">Nama</label><input id="e_name" value="${esc(ed.name)}"></div><div class="fld"><label class="f">Region</label><input id="e_region" value="${esc(ed.region)}"></div></div><div class="fld"><label class="f">Banner (gradient atau URL gambar)</label><input id="e_banner" value="${esc(ed.banner)}"></div><div class="fld"><label class="f">Instance ID (opsional)</label><input id="e_instance" value="${esc(ed.instance||'')}"></div><div class="f3"><div class="fld"><label class="f">Warna bendera</label><input id="e_flag" value="${esc(ed.flag)}"></div><div class="fld"><label class="f">Online</label><input id="e_online" type="number" value="${ed.online}"></div><div class="fld"><label class="f">Maks</label><input id="e_max" type="number" value="${ed.max}"></div></div><div class="f3"><div class="fld"><label class="f">Ping</label><input id="e_ping" type="number" value="${ed.ping}"></div><div class="fld"><label class="f">Vote dasar</label><input id="e_votes" type="number" value="${ed.votes}"></div><div class="fld"><label class="f">BEST</label><select id="e_best"><option value="0" ${!ed.best?'selected':''}>Tidak</option><option value="1" ${ed.best?'selected':''}>Ya</option></select></div></div><div class="aact"><button class="btn btn-p btn-sm" onclick="saveServer()">Simpan</button><button class="btn btn-g btn-sm" onclick="editId=null;render()">Batal</button></div></div>`:''}<div class="agroup"><div class="sec-head" style="margin-bottom:10px"><h3 style="margin:0">Daftar server (${servers.length})</h3><div class="tools"><button class="btn btn-p btn-xs" onclick="newServer()">+ Tambah</button></div></div>${servers.map(s=>`<div class="srow"><div class="sq" style="${bg(s.banner)}"></div><div><b>${esc(s.name)}</b><div class="m">${esc(s.region)} · ${s.online}/${s.max} · ${s.ping}ms</div></div><div class="acts"><button class="btn btn-g btn-xs" onclick="editServer('${s.id}')">Edit</button><button class="btn btn-d btn-xs" onclick="delServer('${s.id}')">Hapus</button></div></div>`).join('')||'<p style="font-size:12px;color:var(--mut)">Belum ada server.</p>'}</div>`}
+function newServer(){const id='s'+Date.now();servers.push({id,name:'Server baru',region:'Singapore',flag:'#7c5cff',online:0,max:20,ping:20,best:false,instance:'',banner:'linear-gradient(140deg,#2a2f52,#0c0d18)',votes:0,reviews:[]});saveSrv();editId=id;render()}
+function editServer(id){editId=id;render()}
+function saveServer(){const s=servers.find(x=>x.id===editId);if(!s)return;const g=i=>document.getElementById(i).value;s.name=g('e_name').trim()||'Tanpa nama';s.region=g('e_region').trim()||'—';s.banner=g('e_banner').trim();s.instance=g('e_instance').trim();s.flag=g('e_flag').trim()||'#7c5cff';s.online=Math.max(0,+g('e_online')||0);s.max=Math.max(1,+g('e_max')||20);s.ping=Math.max(1,+g('e_ping')||20);s.votes=Math.max(0,+g('e_votes')||0);s.best=g('e_best')==='1';saveSrv();editId=null;render();toast('Server disimpan')}
+function delServer(id){servers=servers.filter(s=>s.id!==id);saveSrv();render();toast('Server dihapus')}
+function reviewsTab(){const all=servers.map(s=>({s,l:reviews[s.id]||[]})).filter(x=>x.l.length);return `<div class="agroup"><h3>Moderasi ulasan</h3>${all.length?all.map(({s,l})=>`<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:700;margin-bottom:6px">${esc(s.name)} <span class="count">${l.length}</span></div>${l.map((r,i)=>`<div class="srow" style="grid-template-columns:1fr auto"><div><b>${esc(r.n)}</b> <span class="stars">${stars(r.s)}</span><div class="m">${esc(r.c)}</div></div><div class="acts"><button class="btn btn-d btn-xs" onclick="delReview('${s.id}',${i})">Hapus</button></div></div>`).join('')}</div>`).join(''):'<p style="font-size:12px;color:var(--mut)">Belum ada ulasan.</p>'}</div>`}
+function delReview(sid,i){reviews[sid].splice(i,1);store.set('reviews',reviews);render();toast('Ulasan dihapus')}
+function dataTab(){return `<div class="agroup"><h3>Export</h3><textarea class="mono" id="exp" style="min-height:120px" readonly>${esc(JSON.stringify({cfg,servers,reviews,votes},null,1))}</textarea><div class="aact"><button class="btn btn-g btn-sm" onclick="copyExport()">Copy JSON</button><button class="btn btn-g btn-sm" onclick="downloadJson()">Unduh .json</button></div></div><div class="agroup"><h3>Import</h3><textarea class="mono" id="imp" placeholder='{"cfg":{...},"servers":[...]}' style="min-height:90px"></textarea><div class="aact"><button class="btn btn-p btn-sm" onclick="importJson()">Import & timpa</button></div></div><div class="agroup"><h3>Reset</h3><div class="aact"><button class="btn btn-d btn-sm" onclick="resetAll()">Kembalikan ke default</button></div></div>`}
+function copyExport(){navigator.clipboard?.writeText(exp.value).catch(()=>{});toast('JSON disalin')}
+function downloadJson(){const b=new Blob([JSON.stringify({cfg,servers,reviews,votes},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='condo-backup.json';a.click();toast('File dibuat')}
+function importJson(){try{const d=JSON.parse(imp.value);if(d.cfg)cfg=Object.assign({},DEF_CFG,d.cfg);if(Array.isArray(d.servers))servers=d.servers;if(d.reviews)reviews=d.reviews;if(d.votes)votes=d.votes;saveCfg();saveSrv();store.set('reviews',reviews);store.set('votes',votes);applyChrome();render();toast('Data diimport')}catch(e){toast('JSON tidak valid')}}
+function resetAll(){cfg=Object.assign({},DEF_CFG);servers=JSON.parse(JSON.stringify(DEF_SRV));votes={};myVotes={};reviews={};saveCfg();saveSrv();store.set('votes',{});store.set('myVotes',{});store.set('reviews',{});applyChrome();render();toast('Direset')}
+function vote(id,dir){const prev=myVotes[id];if(prev===dir){delete myVotes[id];if(dir==='up')votes[id]=(votes[id]||0)-1;toast('Vote dibatalkan')}else{if(prev==='up')votes[id]=(votes[id]||0)-1;myVotes[id]=dir;votes[id]=(votes[id]||0)+(dir==='up'?1:0);toast('Vote terkirim')}store.set('votes',votes);store.set('myVotes',myVotes);render()}
+function addReview(id){const n=document.getElementById('rn').value.trim()||'Anonim',c=document.getElementById('rc').value.trim();if(!c){toast('Tulis ulasan dulu');return}reviews[id]=[{n,s:+document.getElementById('rs').value,t:'baru saja',c},...(reviews[id]||[])];store.set('reviews',reviews);render();toast('Ulasan terkirim')}
+function copyIp(name){const ip='condo://'+name.toLowerCase().replace(/\s+/g,'-');navigator.clipboard?.writeText(ip).catch(()=>{});toast('IP disalin · '+ip)}
+function startSpark(){const el=document.getElementById('spark');if(!el)return;const s=servers.find(x=>x.id===cur),pts=[];const tick=()=>{if(!document.getElementById('spark')){clearInterval(sparkTimer);return}const val=Math.max(6,s.ping+(Math.random()*14-7));pts.push(val);if(pts.length>40)pts.shift();const mx=Math.max(...pts,40);el.querySelector('polyline').setAttribute('points',pts.map((v,k)=>`${(k/Math.max(pts.length-1,1))*200},${44-(v/mx)*38}`).join(' '));const g=document.getElementById('pg');if(g)g.innerHTML=Math.round(val)+'<small> ms</small>'};for(let k=0;k<20;k++)tick();sparkTimer=setInterval(tick,1200)}
+function openJoin(name){mTitle.textContent='Menghubungkan ke '+name;mSub.textContent='Menyiapkan koneksi aman';pb.style.width='0%';ov.classList.add('on');let p=0;clearInterval(t);t=setInterval(()=>{p=Math.min(100,p+Math.random()*14);pb.style.width=p+'%';pct.textContent=Math.round(p)+'%';if(p>=100){clearInterval(t);mTitle.textContent='Terhubung';mSub.textContent='Membuka Roblox…';const s=servers.find(x=>x.name===name);if(s&&PLACE_ID!=='MASUKKAN_PLACE_ID'){setTimeout(()=>location.href=`https://www.roblox.com/games/start?placeId=${PLACE_ID}${s.instance?'&gameInstanceId='+s.instance:''}`,700)}}},190)}
+function closeJoin(){clearInterval(t);ov.classList.remove('on')}
+function toast(m){toast_el.textContent=m;toast_el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast_el.classList.remove('on'),1900)}
+applyChrome();render();
+</script></body></html>
